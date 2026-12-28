@@ -311,3 +311,18 @@ table.t td.k { font-weight:700; color:var(--ink); }
   .layout { display:block; } .side { position:static; height:auto; } .side::after, .toc, .btn, .peek { display:none !important; }
   html.js .details { display:block; } .gallery { display:none; }
 }
+
+.languages { display:flex; width:fit-content; border:1px solid #777690; border-radius:6px; overflow:hidden; }
+.languages a { padding:6px 15px; font:700 13px/1.6 system-ui,sans-serif; text-decoration:none; }
+.languages [aria-current] { color:var(--navy); background:var(--green); }
+.languages a:focus-visible { outline:2px solid white; outline-offset:-3px; }
+.languages a:hover { text-decoration:underline; }
+html:lang(en) .apply.more i { display:inline; }
+html:lang(en) .cb .sub { display:block; overflow:visible; }
+html:lang(en) .name { font-size:23px; }
+html:lang(en) .props dd, html:lang(en) .bar { overflow-wrap:anywhere; }
+@media (min-width:1024px) {
+  .side { overflow-y:auto; padding-block:clamp(24px,5vh,56px); }
+  .side .id { margin-top:20px; }
+}
+@media print { .languages { display:none; } }

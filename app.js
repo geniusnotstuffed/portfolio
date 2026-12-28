@@ -1,6 +1,7 @@
 /* 회사별 갤러리 + 상세 창 + 목차 현재 위치 */
 (function () {
   document.documentElement.classList.add('js');
+  var english = document.documentElement.lang === 'en';
   var arts = Array.prototype.slice.call(document.querySelectorAll('.details .proj'));
   var peek = document.querySelector('.peek');
   var panel = peek.querySelector('.panel');
@@ -8,7 +9,7 @@
   var openIdx = -1, lastFocus = null;
 
   function coverHTML(a, cls) {
-    var chip = (cls === 'cv' && a.dataset.demo) ? '<span class="demo-chip" role="link" tabindex="0" data-href="' + a.dataset.demo + '">직접 보기 ↗</span>' : '';
+    var chip = (cls === 'cv' && a.dataset.demo) ? '<span class="demo-chip" role="link" tabindex="0" data-href="' + a.dataset.demo + '">' + (english ? 'View' : '직접 보기') + ' ↗</span>' : '';
     return a.dataset.cover
       ? '<div class="' + cls + '"><img src="' + a.dataset.cover + '" alt="" loading="lazy"' + (a.dataset.pos ? ' style="object-position:' + a.dataset.pos + '"' : '') + '>' + chip + '</div>'
       : '<div class="' + cls + ' txt t-' + a.dataset.tone + '"><span>' + a.dataset.coverText + '</span>' + chip + '</div>';
@@ -54,13 +55,22 @@
   });
   if (location.hash === '#dev') showView('dev');
 
+  document.querySelectorAll('.languages a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var dev = document.querySelector('[data-view="dev"][aria-selected="true"]');
+      var active = document.querySelector('.toc a.on');
+      link.hash = dev && active && active.hash === '#work' ? '#dev' : active ? active.hash : '';
+    });
+  });
+  if (location.hash === '#dev') document.getElementById('work').scrollIntoView();
+
   // 상세 창
   function fill(i) {
     var a = arts[i]; openIdx = i;
     var body = a.querySelector('.body').cloneNode(true);
     var f = body.querySelector('figure img');
     if (f && f.getAttribute('src') === a.dataset.cover) f.closest('figure').remove();
-    var demo = a.dataset.demo ? '<a class="demo-btn" href="' + a.dataset.demo + '" target="_blank" rel="noopener">' + (a.dataset.demoLabel || '데모 직접 보기') + ' <span aria-hidden="true">↗</span></a>' : '';
+    var demo = a.dataset.demo ? '<a class="demo-btn" href="' + a.dataset.demo + '" target="_blank" rel="noopener">' + (a.dataset.demoLabel || (english ? 'Open demo' : '데모 직접 보기')) + ' <span aria-hidden="true">↗</span></a>' : '';
     content.innerHTML = coverHTML(a, 'pcv') + '<div class="pin"><h2 id="peek-title">' + a.querySelector('h3').innerHTML + '</h2>' + a.querySelector('.props').outerHTML + demo + '</div>';
     var pin = content.querySelector('.pin');
     pin.appendChild(body);
@@ -114,7 +124,7 @@
   });
   // 사진 크게 보기
   var lb = document.createElement('div'); lb.className = 'lb'; lb.hidden = true;
-  lb.innerHTML = '<img alt=""><button type="button" aria-label="닫기">✕</button>';
+  lb.innerHTML = '<img alt=""><button type="button" aria-label="' + (english ? 'Close' : '닫기') + '">✕</button>';
   document.body.appendChild(lb);
   function lbOpen(src, alt) { var im = lb.querySelector('img'); im.src = src; im.alt = alt || ''; lb.hidden = false; requestAnimationFrame(function () { lb.classList.add('on'); }); }
   function lbClose() { lb.classList.remove('on'); setTimeout(function () { lb.hidden = true; }, 160); }
