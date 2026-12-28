@@ -55,7 +55,11 @@
   });
   if (location.hash === '#dev') showView('dev');
 
+  if (english && location.protocol === 'https:' && location.pathname.endsWith('/en.html')) {
+    history.replaceState(null, '', 'en' + location.search + location.hash);
+  }
   document.querySelectorAll('.languages a').forEach(function (link) {
+    if (location.protocol === 'file:') link.href = link.hreflang === 'en' ? 'en.html' : 'index.html';
     link.addEventListener('click', function () {
       var dev = document.querySelector('[data-view="dev"][aria-selected="true"]');
       var active = document.querySelector('.toc a.on');
